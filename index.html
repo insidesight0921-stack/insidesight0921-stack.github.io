@@ -108,13 +108,6 @@ body.has-mermaid .diagram.fallback{display:none}
 .improve b{color:var(--text);margin-right:6px}
 .diagram{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;color:var(--text-2);overflow-x:auto;white-space:pre;margin-top:14px}
 
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:720px){.skills{grid-template-columns:1fr}}
-.skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.skill h4{margin:0 0 10px;font-size:16px;font-weight:800}
-.skill p{margin:0;color:var(--text-2);font-size:14.5px}
-
 /* about */
 .about{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
 @media (max-width:760px){.about{grid-template-columns:1fr}}
@@ -137,7 +130,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <a class="brand" href="#top">변현준</a>
   <ul>
     <li><a href="#projects">프로젝트</a></li>
-    <li><a href="#skills">기술</a></li>
     <li><a href="#about">소개</a></li>
     <li><a href="#contact">연락</a></li>
   </ul>
@@ -349,14 +341,6 @@ data/private (700, MCP 금지)  |  data/shareable → :8090 API → 읽기 전�
   </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
-  <div class="sec-head"><h2>기술</h2><p>프로젝트에서 실제로 쓴 것만 적었습니다.</p></div>
-  <div class="skills">
-    <div class="skill"><h4>AI · 백엔드</h4><p>Python, LangChain/LangGraph, FastAPI(SSE), MCP 서버(stdio), RAG(LanceDB·BM25·하이브리드), Ollama 로컬 LLM(Gemma·Qwen), OpenAI/Anthropic API, SQLite, pytest(monkeypatch·hermetic)</p></div>
-    <div class="skill"><h4>프론트엔드</h4><p>React 19 + TypeScript, Vue 3(Composition API·Pinia·Router), Vite, MediaPipe, PDF.js·Canvas, Element Plus, Leaflet, Electron, Vercel 배포·서버리스</p></div>
-    <div class="skill"><h4>데이터 · 금융</h4><p>pykrx·FinanceDataReader·DART·ECOS·FRED 수집, 팩터 스코어링·모멘텀·국면 분류, 백테스트와 룩어헤드 방지, 페이퍼 트레이딩 통계 검증. 투자자산운용사·AFPK·TESAT 1급</p></div>
-  </div>
-</div></section>
 
 <section id="about"><div class="wrap">
   <div class="sec-head"><h2>소개</h2></div>
