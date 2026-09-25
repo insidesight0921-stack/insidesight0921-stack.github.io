@@ -100,6 +100,12 @@ details[open] summary::after{transform:rotate(180deg)}
 .deep .item p{margin:0;color:var(--text-2);font-size:15px}
 .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
 .stack span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-2)}
+.mer{background:var(--surface-2);border-radius:12px;padding:12px 8px;margin-top:14px;display:none;overflow-x:auto}
+.mer svg{max-width:100%;height:auto;display:block;margin:0 auto}
+body.has-mermaid .mer{display:block}
+body.has-mermaid .diagram.fallback{display:none}
+.improve{margin-top:16px;padding:12px 16px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--text-2)}
+.improve b{color:var(--text);margin-right:6px}
 .diagram{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;color:var(--text-2);overflow-x:auto;white-space:pre;margin-top:14px}
 
 /* skills */
@@ -174,7 +180,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <a href="https://github.com/insidesight0921-stack/ultron" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="diagram">Telegram ─ router (Gemma 4 26B MoE, JSON 분기)
+    <pre class="mer" data-src="flowchart LR
+  TG[Telegram<br/>user_id 화이트리스트] --> R[router.py<br/>Gemma 4 26B MoE · JSON 분기]
+  R --> B[전문 봇 ×13<br/>knowledge · finance · quant · kium · ipo · signal · news …]
+  R --> A[agent_bot<br/>ReAct 다단계]
+  B --> P[(data/private<br/>paper.db · assistant.db · rag)]
+  B --> S[(data/shareable<br/>market.db · cache)]
+  S --> API[Shareable API :8090<br/>loopback]
+  API --> MCP[읽기 전용 MCP<br/>6 tools · fail-closed]
+  MCP --> H[외부 MCP host<br/>Codex 등]
+  P -. 접근 금지 .-x MCP
+  classDef priv fill:#fde8e8,stroke:#c53030,color:#7b1f1f
+  classDef pub fill:#e6f6ee,stroke:#1b8f5a,color:#0f4d30
+  class P priv
+  class S,API,MCP pub"></pre>
+    <div class="diagram fallback">Telegram ─ router (Gemma 4 26B MoE, JSON 분기)
    ├─ knowledge · finance · invest · quant · kium · ipo · signal · news · schedule · coding
    └─ agent_bot (ReAct 다단계)
 Paper Trading (SQLite · :8080)   Backtests (entry/exit · phase_history)
@@ -199,6 +219,7 @@ data/private (700, MCP 금지)  |  data/shareable → :8090 API → 읽기 전�
       <div class="item"><b>좋게 나오는 오류는 잡히지 않는다</b><p>슬롯 비중 합계가 110%였는데 개별 값 검증(0~1)은 전부 통과. 초과수익 +2.09%p가 실제로는 −0.12%p — 전략 전환 판정이 뒤집혔다. 샤프 연환산 오류, 밴드 하단 오인도 같은 방향이었다. 이후 합계·부호를 자동 검증하는 장치를 둔다.</p></div>
       <div class="item"><b>과거 판정에 미래 정보를 섞지 않는다</b><p>거시 국면 이력은 t월까지 발표된 값으로만 되감아 계산. 표본이 작을 땐 효과 크기 대신 부호 일치율만 본다.</p></div>
     </div></details>
+    <div class="improve"><b>개선하고 싶은 것</b>같은 도시·종목 반복 조회에 캐시가 없고, 모멘텀 백테스트는 pykrx 생존 편향(1~2%p 과대)을 안고 있다. 페이퍼 표본이 작아 규칙은 전부 가설 단계 — 전방 검증이 끝나야 결론.</div>
     <div class="stack"><span>Python</span><span>Ollama · Gemma 4</span><span>LanceDB</span><span>FastAPI</span><span>MCP (stdio)</span><span>SQLite</span><span>python-telegram-bot</span><span>pykrx · FinanceDataReader</span><span>pytest</span><span>launchd</span></div>
   </article>
 
@@ -214,7 +235,23 @@ data/private (700, MCP 금지)  |  data/shareable → :8090 API → 읽기 전�
         <a href="https://github.com/insidesight0921-stack/consult_desk" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="diagram">문의 → analyze (분류 + 위기 신호, 병렬)
+    <pre class="mer" data-src="flowchart LR
+  Q[문의] --> AN[analyze<br/>분류 + 위기 신호 · 병렬]
+  AN -->|긴급 + 신호| ES[escalate<br/>담당자 알림 초안]
+  ES --> HA{{사람 승인<br/>interrupt}}
+  HA --> SEND[발송]
+  AN -->|긴급 주장 · 근거 없음| ASK[ask_info<br/>정보 요청]
+  AN -->|그 외| AG[agent<br/>도구 선택은 모델]
+  AG --> T1[search_policy<br/>BM25 + 임베딩 RRF]
+  AG --> T2[lookup_* · estimate_*<br/>팩이 제공]
+  SEND --> G
+  ASK --> G
+  AG --> G[guardrail<br/>필수 고지 · 근거 표시를 코드가 강제]
+  classDef code fill:#e8f3ff,stroke:#3182f6,color:#123c73
+  classDef human fill:#fff5e0,stroke:#b7791f,color:#5c3b06
+  class AN,ES,ASK,G code
+  class HA human"></pre>
+    <div class="diagram fallback">문의 → analyze (분류 + 위기 신호, 병렬)
         ├─ escalate  긴급+신호 → 담당자 알림 초안 → [사람 승인 interrupt] → 발송
         ├─ ask_info  긴급 주장, 근거 없음 → 정보 요청
         └─ agent     search_policy(하이브리드 RAG) · lookup_* · estimate_*
@@ -238,6 +275,7 @@ data/private (700, MCP 금지)  |  data/shareable → :8090 API → 읽기 전�
       <div class="item"><b>빠지면 안 되는 문구는 후처리로</b><p>프롬프트에 규칙을 한 줄씩 더하면 규칙끼리 자리를 다퉈 한 문구를 살리면 다른 문구가 빠진다. 가드레일이 붙이고, 무엇을 붙였는지 응답에 기록한다.</p></div>
       <div class="item"><b>고객 표현은 키워드 색인에만</b><p>문서 머리말의 <code>aliases</code>(고객이 실제로 쓰는 말)는 BM25에만 넣고 임베딩에는 넣지 않는다. 이 동작을 회귀 테스트가 고정한다.</p></div>
     </div></details>
+    <div class="improve"><b>개선하고 싶은 것</b>토큰 스트리밍(SSE token 이벤트), 노드별 소요시간·비용 표시, 답변 문장 ↔ 근거 문서 하이라이트. 로컬 7B 모델의 평가셋 통과율은 아직 미측정.</div>
     <div class="stack"><span>Python</span><span>LangGraph · LangChain</span><span>FastAPI · SSE</span><span>Pydantic</span><span>BM25 + Embedding (RRF)</span><span>OpenAI / Ollama</span><span>pytest</span></div>
   </article>
 
@@ -273,6 +311,7 @@ data/private (700, MCP 금지)  |  data/shareable → :8090 API → 읽기 전�
       <div class="item"><b>범위를 좁혀야 완성된다</b><p>해커톤 초반 "모든 것을 제어하는 모션 단축키"에서 발표자 한 사용자로 좁히자 제스처 수·모드·문서가 전부 줄고 데모가 명확해졌다.</p></div>
       <div class="item"><b>2프로세스 계약을 먼저 문서로</b><p>웹앱(나)과 로컬 에이전트(팀원)를 WebSocket 프로토콜 문서로 먼저 고정하고 각자 구현, 에이전트가 없으면 페이지 안 폴백.</p></div>
     </div></details>
+    <div class="improve"><b>개선하고 싶은 것</b>커스텀 제스처(DTW 기반)와 리허설로 평소 몸짓을 학습해 충돌 위험도를 계산하는 기능은 MVP에서 제외됐다. 외부 PowerPoint·Keynote 직접 제어는 Electron 에이전트 실측이 남아 있다.</div>
     <div class="stack"><span>React 19</span><span>TypeScript</span><span>Vite · Vitest</span><span>MediaPipe Tasks Vision</span><span>PDF.js · Canvas</span><span>Electron</span><span>Vercel</span></div>
   </article>
 
@@ -303,6 +342,7 @@ data/private (700, MCP 금지)  |  data/shareable → :8090 API → 읽기 전�
         <li>ESLint + Oxlint 경고 0. SKALA 과정 과제에서 시작해 개인 프로젝트로 확장</li>
       </ul></div>
     </div>
+    <div class="improve"><b>개선하고 싶은 것</b>순수 함수(샘플링·브리핑·단위 변환) 단위 테스트가 없다. 경로 샘플링을 인덱스 균등에서 거리 기준으로 바꾸고, API 응답 세션 캐시를 넣을 계획.</div>
     <div class="stack"><span>Vue 3</span><span>Vue Router · Pinia</span><span>Vite</span><span>Element Plus</span><span>Leaflet</span><span>OpenWeatherMap · OSRM · Kakao</span><span>Vercel Serverless</span></div>
   </article>
 
@@ -354,6 +394,27 @@ data/private (700, MCP 금지)  |  data/shareable → :8090 API → 읽기 전�
   <span>Built with plain HTML/CSS · GitHub Pages</span>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+(function(){
+  function isDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;}
+  var seq=0;
+  async function render(){
+    if(!window.mermaid){return;}
+    var dark=isDark();
+    mermaid.initialize({startOnLoad:false,theme:dark?'dark':'neutral',securityLevel:'loose',fontFamily:'Pretendard Variable, Pretendard, system-ui, sans-serif',flowchart:{curve:'basis',padding:12,htmlLabels:true}});
+    var els=document.querySelectorAll('.mer'),ok=0;
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      try{var out=await mermaid.render('mer'+(seq++),el.getAttribute('data-src'));el.innerHTML=out.svg;el.style.display='';ok++;}
+      catch(e){el.style.display='none';}
+    }
+    if(ok)document.body.classList.add('has-mermaid');
+  }
+  window.__rerenderMermaid=render;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+})();
+</script>
 <script>
 (function(){
   var root=document.documentElement,btn=document.getElementById('themeBtn');
@@ -364,6 +425,7 @@ data/private (700, MCP 금지)  |  data/shareable → :8090 API → 읽기 전�
     var now=(cur||sys)==='dark'?'light':'dark';
     root.setAttribute('data-theme',now);
     try{localStorage.setItem('theme',now);}catch(e){}
+    if(window.__rerenderMermaid)window.__rerenderMermaid();
   });
 })();
 </script>
