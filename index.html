@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>변현준 — 포트폴리오</title>
-<meta name="description" content="금융 도메인 AI 서비스 기획·개발 포트폴리오. 로컬 LLM 멀티에이전트, LangGraph 상담 데스크, 투자 검토 멀티 에이전트, 음성 RAG, 모션 프레젠테이션.">
+<meta name="description" content="금융 도메인 AI 서비스 기획·개발 포트폴리오. 로컬 LLM 멀티에이전트, LangGraph 상담 데스크, 음식점 폐업 예측, 투자 검토 멀티 에이전트, 음성 RAG, 모션 프레젠테이션.">
 <meta property="og:title" content="변현준 — 포트폴리오">
 <meta property="og:description" content="금융 도메인에서 동작하는 AI 서비스를 기획하고 검증합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -149,7 +149,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <a class="btn" href="mailto:insidesight0921@gmail.com">이메일</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>5</b><span>공개 프로젝트 (2개 개인, 3개 팀)</span></div>
+    <div class="stat"><b>6</b><span>공개 프로젝트 (3개 개인, 3개 팀)</span></div>
     <div class="stat"><b>2</b><span>실제 배포·운영 중 서비스</span></div>
     <div class="stat"><b>158</b><span>테스트 파일 (Ultron)</span></div>
     <div class="stat"><b>0</b><span>실주문 코드 — 검증 전엔 넣지 않음</span></div>
@@ -214,6 +214,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div></details>
     <div class="improve"><b>개선하고 싶은 것</b>토큰 스트리밍(SSE token 이벤트), 노드별 소요시간·비용 표시, 답변 문장 ↔ 근거 문서 하이라이트. 로컬 7B 모델의 평가셋 통과율은 아직 미측정.</div>
     <div class="stack"><span>Python</span><span>LangGraph · LangChain</span><span>FastAPI · SSE</span><span>Pydantic</span><span>BM25 + Embedding (RRF)</span><span>OpenAI / Ollama</span><span>pytest</span></div>
+  </article>
+
+  <!-- 서울 음식점 폐업 예측 -->
+  <article class="card">
+    <div class="card-top">
+      <div>
+        <h3>서울 음식점 12개월 폐업 예측</h3>
+        <p class="sub">공공데이터로 음식점의 폐업 위험을 예측하고, 그 예측을 소상공인 대출 심사에 쓰면 이익인지 손익까지 계산한 분석</p>
+        <div class="badges"><span class="badge role">개인 프로젝트</span><span class="badge">대안신용평가</span><span class="badge">데이터 분석 · 2026.09~12</span></div>
+      </div>
+      <div class="links">
+        <a href="https://github.com/insidesight0921-stack/seoul-restaurant-closure" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="block"><h4>내 역할</h4><ul>
+        <li>주제, 지역(마포·송파·서초), 분석 단위 결정</li>
+        <li>인허가 원장 약 53만 7천 건의 탐색 결과 해석과 <b>제외 기준 작성</b></li>
+        <li>라벨 생성, 상권 결합, 모델, 손익 계산의 코드와 검증은 AI(Claude)로 진행</li>
+      </ul></div>
+      <div class="block"><h4>결과</h4><ul>
+        <li>2025년 자료로 검증한 AUC 0.600. <b>예측력은 약함</b></li>
+        <li>위험 상위 10%의 폐업률은 24.0%로 전체 평균 15.4%의 약 1.6배</li>
+        <li>상위 10%를 모두 거절하면 신청액 100억 원당 손실은 약 1,530만 원 줄지만 이자를 약 2,180만 원 놓쳐 <b>손해</b> (공개 자료로 세운 가정)</li>
+        <li>승인·거절 기준보다 추가로 살펴볼 대상을 고르는 보조 정보에 가깝다고 결론</li>
+      </ul></div>
+    </div>
+    <details><summary>분석하며 확인한 것</summary><div class="deep">
+      <div class="item"><b>검증 기간의 폐업을 미리 보지 않게 한다</b><p>라벨이 12개월 뒤까지 보고 만들어지므로 학습 기간(2022년 1분기~2024년 1분기)과 검증 기간(2025년 1~3분기) 사이를 비웠다.</p></div>
+      <div class="item"><b>폐업률 상승이 기록 방식의 영향일 수 있다</b><p>마포구에서는 하루에 364건이 폐업 처리된 날이 있었다. 행정 일괄 처리로 추정되는 폐업을 빼면 폐업률은 14.5~15.5%로 거의 평평하다.</p></div>
+      <div class="item"><b>복잡한 모델이 늘 나은 것은 아니다</b><p>면적이 작을수록 위험하다고 보는 단순 규칙도 AUC 0.588이었다. 상권 정보를 더한 효과는 우연과 구분되지 않았다.</p></div>
+    </div></details>
+    <div class="improve"><b>한계</b>폐업은 대출 부실과 다르며 실제 대출 자료는 쓰지 않았다. 3개 구에서 2019년 이후 개업한 음식점만 다루고, 가게별 매출과 재무 정보가 없다.</div>
+    <div class="stack"><span>Python</span><span>pandas · GeoPandas</span><span>scikit-learn</span><span>LightGBM</span><span>서울 열린데이터광장</span><span>Jupyter</span></div>
   </article>
 
   <!-- MedAI-Agent -->
