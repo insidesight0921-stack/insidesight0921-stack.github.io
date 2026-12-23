@@ -239,7 +239,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <li>라벨 생성, 상권 결합, 모델, 손익 계산의 코드와 검증은 AI(Claude)로 진행</li>
       </ul></div>
       <div class="block"><h4>결과</h4><ul>
-        <li>2025년 자료로 검증한 AUC 0.600. <b>예측력은 약함</b></li>
+        <li>기본 모델(LightGBM)을 2025년 자료로 검증한 AUC 0.600. <b>예측력은 약함</b></li>
+        <li>랜덤 포레스트, XGBoost, CatBoost, 신경망과도 비교. 가장 나은 랜덤 포레스트도 0.612로 <b>결론은 같음</b></li>
         <li>위험 상위 10%의 폐업률은 24.0%로 전체 평균 15.4%의 약 1.6배</li>
         <li>상위 10%를 모두 거절하면 신청액 100억 원당 손실은 약 1,530만 원 줄지만 이자를 약 2,180만 원 놓쳐 <b>손해</b> (공개 자료로 세운 가정)</li>
         <li>승인·거절 기준보다 추가로 살펴볼 대상을 고르는 보조 정보에 가깝다고 결론</li>
@@ -248,10 +249,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <details><summary>분석하며 확인한 것</summary><div class="deep">
       <div class="item"><b>검증 기간의 폐업을 미리 보지 않게 한다</b><p>라벨이 12개월 뒤까지 보고 만들어지므로 학습 기간(2022년 1분기~2024년 1분기)과 검증 기간(2025년 1~3분기) 사이를 비웠다.</p></div>
       <div class="item"><b>폐업률 상승이 기록 방식의 영향일 수 있다</b><p>마포구에서는 하루에 364건이 폐업 처리된 날이 있었다. 행정 일괄 처리로 추정되는 폐업을 빼면 폐업률은 14.5~15.5%로 거의 평평하다.</p></div>
-      <div class="item"><b>복잡한 모델이 늘 나은 것은 아니다</b><p>면적이 작을수록 위험하다고 보는 단순 규칙도 AUC 0.588이었다. 상권 정보를 더한 효과는 우연과 구분되지 않았다.</p></div>
+      <div class="item"><b>한 기간의 점수로 모델을 고르지 않는다</b><p>2024년 2~4분기로 다시 확인하니 CatBoost는 2025년에만 기본 모델보다 나았다. 랜덤 포레스트는 두 기간 모두 약 0.011 높았지만, 위험 상위 10%를 가려내는 힘은 기간마다 엇갈렸다. 차이가 작고 손익 결론도 같아 기본 모델을 유지했다. 두 기간의 라벨은 일부 겹쳐 완전히 독립된 확인은 아니다.</p></div>
+      <div class="item"><b>복잡한 모델이 늘 나은 것은 아니다</b><p>면적이 작을수록 위험하다고 보는 단순 규칙의 AUC가 2025년 0.588, 2024년 0.594로 모델과 비슷했다. 상권 정보를 더한 효과는 우연과 구분되지 않았다.</p></div>
     </div></details>
     <div class="improve"><b>한계</b>폐업은 대출 부실과 다르며 실제 대출 자료는 쓰지 않았다. 3개 구에서 2019년 이후 개업한 음식점만 다루고, 가게별 매출과 재무 정보가 없다.</div>
-    <div class="stack"><span>Python</span><span>pandas · GeoPandas</span><span>scikit-learn</span><span>LightGBM</span><span>서울 열린데이터광장</span><span>Jupyter</span></div>
+    <div class="stack"><span>Python</span><span>pandas · GeoPandas</span><span>scikit-learn</span><span>LightGBM · XGBoost · CatBoost</span><span>서울 열린데이터광장</span><span>Jupyter</span></div>
   </article>
 
   <!-- MedAI-Agent -->
